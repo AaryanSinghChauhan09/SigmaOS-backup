@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+/// Backup manager implementation.
 pub mod sigmabackupmanager;
 
 use thiserror::Error;

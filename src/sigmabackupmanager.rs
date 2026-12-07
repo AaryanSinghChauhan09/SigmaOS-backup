@@ -5,36 +5,51 @@
 extern crate alloc;
 
 use alloc::format;
-use alloc::string::{String, ToString};
+use alloc::string::String;
 use alloc::vec::Vec;
 
 /// Backup type
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BackupType {
+    /// Full backup.
     Full,
+    /// Incremental backup.
     Incremental,
+    /// Differential backup.
     Differential,
 }
 
 /// Backup status
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BackupStatus {
+    /// Backup scheduled but not started.
     Pending,
+    /// Backup in progress.
     Running,
+    /// Backup finished successfully.
     Completed,
+    /// Backup failed.
     Failed,
 }
 
 /// Backup entry
 #[derive(Debug, Clone)]
 pub struct BackupEntry {
+    /// Unique backup identifier.
     pub id: String,
+    /// Human-readable backup name.
     pub name: String,
+    /// Backup strategy.
     pub backup_type: BackupType,
+    /// Current status.
     pub status: BackupStatus,
+    /// Total size in bytes.
     pub size_bytes: u64,
+    /// Creation timestamp (unix seconds).
     pub timestamp: u64,
+    /// Data source path.
     pub source_path: String,
+    /// Backup destination path.
     pub destination_path: String,
 }
 
@@ -44,12 +59,14 @@ pub struct SigmaBackupManager {
 }
 
 impl SigmaBackupManager {
+    /// Create an empty backup manager.
     pub fn new() -> Self {
         Self {
             backups: Vec::new(),
         }
     }
 
+    /// Register a new pending backup and return its entry.
     pub fn create_backup(
         &mut self,
         name: String,
@@ -71,18 +88,22 @@ impl SigmaBackupManager {
         backup
     }
 
+    /// List all backups.
     pub fn get_backups(&self) -> &[BackupEntry] {
         &self.backups
     }
 
+    /// Look up a backup by id.
     pub fn get_backup(&self, id: &str) -> Option<&BackupEntry> {
         self.backups.iter().find(|b| b.id == id)
     }
 
+    /// Look up a backup by id (mutable).
     pub fn get_backup_mut(&mut self, id: &str) -> Option<&mut BackupEntry> {
         self.backups.iter_mut().find(|b| b.id == id)
     }
 
+    /// Mark a backup as running.
     pub fn start_backup(&mut self, id: impl AsRef<str>) -> Result<(), String> {
         let id_str = id.as_ref();
         if let Some(backup) = self.get_backup_mut(id_str) {
@@ -93,6 +114,7 @@ impl SigmaBackupManager {
         }
     }
 
+    /// Mark a backup completed with its final size.
     pub fn complete_backup(&mut self, id: impl AsRef<str>, size_bytes: u64) -> Result<(), String> {
         let id_str = id.as_ref();
         if let Some(backup) = self.get_backup_mut(id_str) {
@@ -104,6 +126,7 @@ impl SigmaBackupManager {
         }
     }
 
+    /// Mark a backup as failed.
     pub fn fail_backup(&mut self, id: impl AsRef<str>) -> Result<(), String> {
         let id_str = id.as_ref();
         if let Some(backup) = self.get_backup_mut(id_str) {
@@ -114,6 +137,7 @@ impl SigmaBackupManager {
         }
     }
 
+    /// Remove a backup entry.
     pub fn delete_backup(&mut self, id: impl AsRef<str>) -> Result<(), String> {
         let id_str = id.as_ref();
         if let Some(idx) = self.backups.iter().position(|b| b.id == id_str) {
@@ -124,6 +148,7 @@ impl SigmaBackupManager {
         }
     }
 
+    /// List backups of a given type.
     pub fn get_backups_by_type(&self, backup_type: BackupType) -> Vec<&BackupEntry> {
         self.backups
             .iter()
@@ -131,6 +156,7 @@ impl SigmaBackupManager {
             .collect()
     }
 
+    /// Sum of recorded backup sizes.
     pub fn get_total_backup_size(&self) -> u64 {
         self.backups.iter().map(|b| b.size_bytes).sum()
     }
