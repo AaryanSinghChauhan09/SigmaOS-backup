@@ -9,7 +9,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 /// Backup type
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum BackupType {
     /// Full backup.
     Full,
@@ -20,7 +20,7 @@ pub enum BackupType {
 }
 
 /// Backup status
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum BackupStatus {
     /// Backup scheduled but not started.
     Pending,
@@ -33,7 +33,7 @@ pub enum BackupStatus {
 }
 
 /// Backup entry
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct BackupEntry {
     /// Unique backup identifier.
     pub id: String,
@@ -80,7 +80,10 @@ impl SigmaBackupManager {
             backup_type,
             status: BackupStatus::Pending,
             size_bytes: 0,
-            timestamp: 0,
+            timestamp: std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0),
             source_path,
             destination_path,
         };
@@ -91,6 +94,22 @@ impl SigmaBackupManager {
     /// List all backups.
     pub fn get_backups(&self) -> &[BackupEntry] {
         &self.backups
+    }
+
+    /// Replace the registry contents (used when loading a store file).
+    pub fn restore(&mut self, backups: Vec<BackupEntry>) {
+        self.backups = backups;
+    }
+
+    /// Serialize the registry as JSON.
+    pub fn to_json(&self) -> Result<String, serde_json::Error> {
+        serde_json::to_string_pretty(&self.backups)
+    }
+
+    /// Load a registry previously written by [`Self::to_json`].
+    pub fn from_json(text: &str) -> Result<Self, serde_json::Error> {
+        let backups = serde_json::from_str(text)?;
+        Ok(Self { backups })
     }
 
     /// Look up a backup by id.
