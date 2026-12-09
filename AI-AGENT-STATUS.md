@@ -11,13 +11,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 4 source file(s), ~571 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs: add AI-AGENT-STATUS.md (generated working/connection status + agent rules) (25 minutes ago)
-- **Working tree:** clean
+- **Last commit:** docs: add AI-AGENT-STATUS.md (generated working/connection status + agent rules) (75 minutes ago)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-backup.git
-- **Unpushed commits:** 2
+- **Unpushed commits:** 3
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** component
@@ -25,7 +25,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## AI agent rules for future development
 
-Inspired by: SigmaOS fleet conventions (distro-grade engineering discipline)
+Inspired by: Debian timeshift
+- Study the named open-source counterpart(s) for interface,
+  edge-case, and packaging conventions; adopt what fits SigmaOS
+  identity and record deliberate divergences in the wiki.
 
 Fleet-wide rules (apply to every change in this repo):
 
