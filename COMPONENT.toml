@@ -1,0 +1,4 @@
+[component]
+name="SigmaOS-backup"
+tier=1
+language="rust"
