@@ -1,6 +1,6 @@
 # SigmaOS-backup Component Wiki
 
-Backup component for SigmaOS
+Backup/snapshot manager for SigmaOS user data
 
 ## Component contract
 
