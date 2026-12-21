@@ -7,7 +7,7 @@ description = "Backup/snapshot manager for SigmaOS user data"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-backup"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
