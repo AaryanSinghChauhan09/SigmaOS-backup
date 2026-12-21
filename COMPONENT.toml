@@ -3,7 +3,7 @@ name = "SigmaOS-backup"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "Backup component for SigmaOS"
+description = "Backup/snapshot manager for SigmaOS user data"
 upstream = []
 
 [contract]
