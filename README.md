@@ -7,6 +7,12 @@
 - **Provides:** `component`
 - **Depends on:** `SigmaOS-system`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-backup-tool`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-backup-tool. Repo archived (reversible via unarchive).
+
 ## Next milestone
 
 Hardware and runtime integration
