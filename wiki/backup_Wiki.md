@@ -4,7 +4,7 @@ Backup/snapshot manager for SigmaOS user data
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-backup`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
