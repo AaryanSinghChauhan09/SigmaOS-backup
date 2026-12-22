@@ -1,6 +1,6 @@
 # SigmaOS-backup
 
-- **Description:** Backup component for SigmaOS
+- **Description:** Backup/snapshot manager for SigmaOS user data
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 4 source file(s), ~571 non-empty LOC
 - **Tests:** `tests/` present

@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Backup component for SigmaOS
+- **Description:** Backup/snapshot manager for SigmaOS user data
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-backup` · Version `0.1.0` · Kind `backup` · Category `Utilities`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
