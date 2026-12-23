@@ -4,6 +4,7 @@ tier = 2
 stability = "scaffold"
 language = "rust"
 description = "Backup/snapshot manager for SigmaOS user data"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
