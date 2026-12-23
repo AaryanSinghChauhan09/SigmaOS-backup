@@ -1,7 +1,7 @@
 # SigmaOS-backup
 
 - **Description:** Backup/snapshot manager for SigmaOS user data
-- **Language:** rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Consolidated
 - **Implementation:** Rust crate — 4 source file(s), ~571 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-backup`
@@ -32,7 +32,7 @@ cargo run --release --
 ## What's next
 
 - Declared next milestone: Hardware and runtime integration
-- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
